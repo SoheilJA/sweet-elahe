@@ -42,3 +42,37 @@ textarea.input{resize:vertical}
 .thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eee}
 .thumbs .input{padding:6px 8px;font-size:13px}
 .linkbtn{justify-self:start;padding:0;border:0;background:none;color:#8a1f1f;font:inherit;text-decoration:underline;cursor:pointer}
+.picker{width:min(760px,94vw);max-height:86vh;padding:18px;border:0;border-radius:16px;background:#fff;color:inherit;font:inherit}
+.picker::backdrop{background:#2b1d1a80}
+.picker-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.picker .thumbs{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:14px}
+.pick{display:block;width:100%;padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer}
+.pick:hover,.pick:focus-visible{border-color:#963548}
+.pick img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.toolbar h1{margin:0}
+a.abtn{display:inline-block;text-decoration:none}
+.abtn.alt{border:1px solid #963548;background:#fff;color:#963548}
+.card h2{margin:0 0 14px;font-size:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.form-grid .wide{grid-column:1/-1}
+.lbl{font-weight:600}
+.check{display:flex;align-items:center;gap:8px}
+.hint{margin:0;color:#7a655a;font-size:13px}
+.row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.linkbtn.plain{color:#963548}
+.section-gap{margin-top:22px}
+
+.gallery{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px;padding:0;list-style:none}
+.gallery li{display:grid;gap:6px;justify-items:center}
+.gallery img{width:96px;height:96px;border-radius:10px;object-fit:cover}
+.gallery .mini{display:flex;gap:10px;font-size:13px}
+.ph-box{display:grid;place-items:center;width:96px;height:96px;border:1px dashed #cdb9a8;border-radius:10px;color:#8a7466;font-size:12px}
+
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border:1px solid #e3d5c8;background:#fff}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid #eee3d8;text-align:start;vertical-align:middle}
+.tbl th{background:#f3e9df;font-weight:600}
+.tbl img{display:block;width:48px;height:48px;border-radius:8px;object-fit:cover;background:#eee}
+@media (max-width:760px){.form-grid{grid-template-columns:1fr}}
