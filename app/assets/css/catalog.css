@@ -1,0 +1,33 @@
+.page-head{padding:clamp(28px,4vw,56px) 0 clamp(14px,2vw,24px);background:radial-gradient(ellipse at 80% 0,#eec4ab40,transparent 55%)}
+.page-head h1{font-size:clamp(32px,4vw,52px);line-height:1.5}
+.page-head p{max-width:620px;margin:8px 0 0}
+.catalog{padding-block:clamp(22px,3vw,40px)}
+
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;padding:0;list-style:none;font-size:14px}
+.crumbs li+li::before{content:"/";margin-inline-end:10px;color:#b99a86}
+.crumbs a:hover{color:var(--red)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.chips a{display:block;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;font-weight:600}
+.chips a:hover,.chips a[aria-current="page"]{border-color:var(--red);background:var(--red);color:#fff}
+.search{display:block;width:100%;max-width:420px;margin:22px 0 0;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:inherit}
+.search:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.empty{padding:40px 0;text-align:center}
+
+.pd{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(24px,4vw,56px)}
+.pd-main{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius);background:var(--blush)}
+.pd-main img{display:block;width:100%;height:100%;object-fit:cover}
+.pd-main .brand-logo{position:absolute;inset:0;margin:auto;width:30%;height:auto;color:var(--red);opacity:.35}
+.pd-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.pd-thumbs button{display:block;width:74px;height:74px;padding:0;overflow:hidden;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer}
+.pd-thumbs button[aria-current="true"],.pd-thumbs button:hover{border-color:var(--red)}
+.pd-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.pd-info h1{font-size:clamp(30px,3.6vw,46px);line-height:1.5}
+.pd-price{margin:10px 0 0;color:var(--red);font-family:var(--head);font-size:26px}
+.pd-sum{margin:12px 0 0;font-size:18px}
+.pd-desc{margin:18px 0 0;line-height:2.1;white-space:pre-line}
+.pd-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.pd-note{margin:12px 0 0;font-size:14px}
+.pd-related{margin-top:clamp(40px,6vw,72px)}
+.pd-related h2{margin:0 0 20px;font-family:var(--head);font-size:clamp(24px,3vw,34px)}
+@media (max-width:800px){.pd{grid-template-columns:1fr}}
