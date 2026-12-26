@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+    runtimeConfig: { public: { siteUrl: 'https://sweet-elahe.ir' } },
   modules: ['nitro-cloudflare-dev', 'nuxt-auth-utils'],
   nitro: {
     preset: 'cloudflare_module',
