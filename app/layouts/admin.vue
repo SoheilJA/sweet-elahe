@@ -20,6 +20,7 @@ async function logout() {
       <nav aria-label="منوی مدیریت">
         <NuxtLink to="/admin">داشبورد</NuxtLink>
         <NuxtLink to="/admin/settings">متن های سایت</NuxtLink>
+        <NuxtLink to="/admin/images">تصاویر</NuxtLink>
       </nav>
       <div class="adm-foot">
         <a href="/" target="_blank" rel="noopener">دیدن سایت</a>
