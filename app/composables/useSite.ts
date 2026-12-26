@@ -1,17 +1,28 @@
+const fa = (s: string) => s.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]!)
+
 export const useSite = () => {
-  const phone = '09151141845'
+  const v = useState<Record<string, string>>('settings', () => ({})).value
+  const phone = (v.phone || '').replace(/\s/g, '')
+  const wa = (v.whatsapp || '').replace(/\s/g, '')
+  const display = /^09\d{9}$/.test(phone)
+    ? `${phone.slice(0, 4)} ${phone.slice(4, 7)} ${phone.slice(7)}`
+    : phone
+
   return {
-    name: 'شیرینی الهه',
+    name: v.site_name || 'شیرینی الهه',
     phone,
-    phoneTel: '+98' + phone.slice(1),
-    phoneDisplay: '۰۹۱۵ ۱۱۴ ۱۸۴۵',
-    instagram: 'https://www.instagram.com/sweet.elahe/',
-    whatsapp: 'https://wa.me/989151141845',
+    phoneTel: phone.startsWith('0') ? '+98' + phone.slice(1) : phone,
+    phoneDisplay: fa(display),
+    whatsapp: wa ? `https://wa.me/98${wa.replace(/^0/, '')}` : '',
+    instagram: v.instagram || '',
+    address: v.address || '',
+    hours: v.hours || '',
+    text: (key: string, fallback = '') => v[key] || fallback,
     nav: [
       { to: '/', label: 'خانه' },
       { to: '/products', label: 'محصولات' },
       { to: '/about', label: 'درباره ما' },
-      { to: '/faq', label: 'پرسش های متداول' },
+      { to: '/faq', label: 'سوالات های متداول' },
       { to: '/contact', label: 'تماس با ما' }
     ]
   }
