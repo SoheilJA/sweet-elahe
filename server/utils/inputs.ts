@@ -65,3 +65,11 @@ export function parseProduct(body: any) {
     images
   }
 }
+export function parseFaq(body: any) {
+  return {
+    question: cleanText(body?.question, 200, 'پرسش', true),
+    answer: cleanText(body?.answer, 2000, 'پاسخ', true),
+    showOnHome: !!body?.showOnHome,
+    sort: cleanInt(body?.sort) ?? 0
+  }
+}

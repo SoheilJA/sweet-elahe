@@ -23,6 +23,7 @@ async function logout() {
         <NuxtLink to="/admin/images">تصاویر</NuxtLink>
         <NuxtLink to="/admin/categories">دسته بندی ها</NuxtLink>
         <NuxtLink to="/admin/products">محصولات</NuxtLink>
+                <NuxtLink to="/admin/faqs">پرسشهای متداول</NuxtLink>
       </nav>
       <div class="adm-foot">
         <a href="/" target="_blank" rel="noopener">دیدن سایت</a>
