@@ -1,0 +1,15 @@
+{
+  "name": "sweet-elahe",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2025-07-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./.output/public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sweet-elahe-db",
+      "database_id": "402a59b3-bdd8-4ed7-8a92-2382c296ad40",
+      "migrations_dir": "server/db/migrations"
+    }
+  ]
+}
