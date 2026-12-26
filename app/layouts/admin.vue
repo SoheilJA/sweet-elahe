@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import '~/assets/css/admin.css'
+import "~/assets/css/admin.css";
 
-useHead({ title: 'پنل مدیریت', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+useHead({
+  title: "پنل مدیریت",
+  meta: [{ name: "robots", content: "noindex, nofollow" }],
+});
 
-const { clear } = useUserSession()
+const { clear } = useUserSession();
 async function logout() {
-  await clear()
-  await navigateTo('/admin/login')
+  await clear();
+  await navigateTo("/admin/login");
 }
 </script>
 
@@ -16,6 +19,7 @@ async function logout() {
       <strong class="adm-brand">پنل شیرینی الهه</strong>
       <nav aria-label="منوی مدیریت">
         <NuxtLink to="/admin">داشبورد</NuxtLink>
+        <NuxtLink to="/admin/settings">متن های سایت</NuxtLink>
       </nav>
       <div class="adm-foot">
         <a href="/" target="_blank" rel="noopener">دیدن سایت</a>
