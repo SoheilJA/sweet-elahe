@@ -9,10 +9,10 @@ export default defineEventHandler(async (event) => {
       slug: categories.slug,
       name: categories.name,
       description: categories.description,
-      imageId: sql<number | null>`coalesce(${categories.imageId}, (
+      imageId: sql<number | null>`coalesce(categories.image_id, (
         select pi.image_id from product_images pi
         join products p on p.id = pi.product_id
-        where p.category_id = ${categories.id} and p.published = 1
+        where p.category_id = categories.id and p.published = 1
         order by p.sort, pi.sort limit 1))`
     }).from(categories).orderBy(asc(categories.sort), asc(categories.id)),
 
@@ -22,8 +22,8 @@ export default defineEventHandler(async (event) => {
       summary: products.summary,
       price: products.price,
       categoryName: categories.name,
-      imageId: sql<number | null>`(select image_id from product_images
-        where product_id = ${products.id} order by sort, id limit 1)`
+      imageId: sql<number | null>`(select pi.image_id from product_images pi
+        where pi.product_id = products.id order by pi.sort, pi.id limit 1)`
     }).from(products)
       .leftJoin(categories, eq(products.categoryId, categories.id))
       .where(and(eq(products.published, true), eq(products.featured, true)))

@@ -10,7 +10,7 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fa', dir: 'rtl' },
       link: [
-        { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon.ico' },
         { rel: 'preload', href: '/fonts/vazirmatn.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }
       ],
       meta: [{ name: 'theme-color', content: '#963548' }]

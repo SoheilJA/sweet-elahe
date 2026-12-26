@@ -4,7 +4,10 @@ import '~/assets/css/home.css'
 const site = useSite()
 const t = site.text
 const { public: { siteUrl } } = useRuntimeConfig()
-const { data } = await useFetch('/api/home')
+const { data, error } = await useFetch('/api/home')
+if (import.meta.dev && error.value) {
+  console.error('[homepage] Failed to load /api/home:', error.value)
+}
 
 const cats = computed(() => data.value?.categories ?? [])
 const featured = computed(() => data.value?.featured ?? [])

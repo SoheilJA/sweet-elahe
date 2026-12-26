@@ -22,7 +22,7 @@ export const useSite = () => {
       { to: '/', label: 'خانه' },
       { to: '/products', label: 'محصولات' },
       { to: '/about', label: 'درباره ما' },
-      { to: '/faq', label: 'سوالات های متداول' },
+      { to: '/faq', label: 'سوالات متداول' },
       { to: '/contact', label: 'تماس با ما' }
     ]
   }

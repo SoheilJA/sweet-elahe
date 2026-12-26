@@ -50,7 +50,7 @@ export const faqs = sqliteTable('faqs', {
   sort: integer('sort').notNull().default(0)
 })
 
-// متن‌ها و تنظیمات سایت: شماره تماس، عنوان صفحه اول، درباره ما و غیره
+// متن ها و تنظیمات سایت: شماره تماس، عنوان صفحه اول، درباره ما و غیره
 export const settings = sqliteTable('settings', {
   key: text('key').primaryKey(),
   value: text('value').notNull().default('')
