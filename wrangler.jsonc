@@ -1,4 +1,5 @@
 {
+  "routes": [{ "pattern": "admin.sweet-elahe.ir", "custom_domain": true }],
   "name": "sweet-elahe",
   "main": "./.output/server/index.mjs",
   "compatibility_date": "2025-07-15",
@@ -9,7 +10,7 @@
       "binding": "DB",
       "database_name": "sweet-elahe-db",
       "database_id": "402a59b3-bdd8-4ed7-8a92-2382c296ad40",
-      "migrations_dir": "server/db/migrations"
-    }
-  ]
+      "migrations_dir": "server/db/migrations",
+    },
+  ],
 }
