@@ -1,32 +1,41 @@
 <script setup lang="ts">
-import '~/assets/css/catalog.css'
+import "~/assets/css/catalog.css";
 
-const site = useSite()
-const t = site.text
-const { public: { siteUrl } } = useRuntimeConfig()
+const site = useSite();
+const t = site.text;
+const {
+  public: { siteUrl },
+} = useRuntimeConfig();
 
-const { data } = await useFetch('/api/faqs')
-const faqs = computed(() => data.value ?? [])
+const { data } = await useFetch("/api/faqs", { ...useApi() });
+const faqs = computed(() => data.value ?? []);
 
-const title = t('seo_faq_title', `پرسشهای متداول | ${site.name}`)
-const description = t('seo_faq_description')
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website', ogLocale: 'fa_IR' })
+const title = t("seo_faq_title", `پرسشهای متداول | ${site.name}`);
+const description = t("seo_faq_description");
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogType: "website",
+  ogLocale: "fa_IR",
+});
 useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl}/faq` }],
+  link: [{ rel: "canonical", href: `${siteUrl}/faq` }],
   script: faqs.value.length
     ? [
         jsonLdScript({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
           mainEntity: faqs.value.map((f) => ({
-            '@type': 'Question',
+            "@type": "Question",
             name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer }
-          }))
-        })
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        }),
       ]
-    : []
-})
+    : [],
+});
 </script>
 
 <template>
@@ -39,8 +48,8 @@ useHead({
             <li aria-current="page">پرسشهای متداول</li>
           </ol>
         </nav>
-        <h1>{{ t('faq_title', 'پرسشهای متداول') }}</h1>
-        <p>{{ t('faq_intro') }}</p>
+        <h1>{{ t("faq_title", "پرسشهای متداول") }}</h1>
+        <p>{{ t("faq_intro") }}</p>
       </div>
     </header>
 

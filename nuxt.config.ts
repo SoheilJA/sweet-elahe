@@ -1,15 +1,28 @@
+// ساخت ثابت برای GitHub Pages با دستور npm run build:static فعال می شود
+const isStatic = process.env.STATIC_BUILD === "1";
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   runtimeConfig: {
     adminPassword: "",
-    public: { siteUrl: "https://sweet-elahe.ir" },
+    public: { siteUrl: "https://sweet-elahe.ir", apiBase: "" },
   },
   routeRules: { "/admin/**": { ssr: false } },
   modules: ["nitro-cloudflare-dev", "nuxt-auth-utils"],
-  nitro: {
-    preset: "cloudflare_module",
-    cloudflare: { deployConfig: false, nodeCompat: true },
-  },
+  nitro: isStatic
+    ? {
+        preset: "static",
+        prerender: {
+          crawlLinks: true,
+          routes: ["/", "/products", "/about", "/faq", "/contact"],
+          autoSubfolderIndex: false,
+          failOnError: true,
+        },
+      }
+    : {
+        preset: "cloudflare_module",
+        cloudflare: { deployConfig: false, nodeCompat: true },
+      },
   app: {
     head: {
       htmlAttrs: { lang: "fa", dir: "rtl" },

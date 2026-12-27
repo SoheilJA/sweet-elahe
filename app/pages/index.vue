@@ -6,7 +6,7 @@ const t = site.text;
 const {
   public: { siteUrl },
 } = useRuntimeConfig();
-const { data, error } = await useFetch("/api/home");
+const { data, error } = await useFetch("/api/home", { ...useApi() });
 if (import.meta.dev && error.value) {
   console.error("[homepage] Failed to load /api/home:", error.value);
 }

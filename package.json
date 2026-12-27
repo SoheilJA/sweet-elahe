@@ -13,7 +13,8 @@
     "db:remote": "wrangler d1 migrations apply sweet-elahe-db --remote",
     "db:seed:local": "wrangler d1 execute sweet-elahe-db --local --file=server/db/seed.sql",
     "db:seed:remote": "wrangler d1 execute sweet-elahe-db --remote --file=server/db/seed.sql",
-    "deploy": "nuxt build && wrangler deploy"
+    "deploy": "nuxt build && wrangler deploy",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
