@@ -5,6 +5,8 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   runtimeConfig: {
     adminPassword: "",
+    githubToken: "",
+    githubRepo: "",
     public: { siteUrl: "https://sweet-elahe.ir", apiBase: "" },
   },
   routeRules: { "/admin/**": { ssr: false } },
