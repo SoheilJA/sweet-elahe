@@ -3,7 +3,7 @@ const isStatic = process.env.STATIC_BUILD === "1";
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-07-15",
-    css: ["~/assets/css/preloader.css"],
+    css: ["~/assets/css/preloader.css", "~/assets/css/motion.css"],
     runtimeConfig: {
         adminPassword: "",
         githubToken: "",
