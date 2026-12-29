@@ -4,8 +4,12 @@ export default defineEventHandler((event) => {
   setResponseHeader(event, 'x-robots-tag', 'noindex, nofollow')
 
   const url = getRequestURL(event)
-  const isPublicPage = url.pathname === '/' || /^\/(products|product|about|faq|contact)(\/|$)/.test(url.pathname)
-  if (isPublicPage) {
+
+  if (url.pathname === '/') {
+    return sendRedirect(event, '/admin', 302)
+  }
+
+  if (/^\/(products|product|about|faq|contact)(\/|$)/.test(url.pathname)) {
     const { siteUrl } = useRuntimeConfig(event).public
     return sendRedirect(event, siteUrl + url.pathname + url.search, 301)
   }

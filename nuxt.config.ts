@@ -2,43 +2,58 @@
 const isStatic = process.env.STATIC_BUILD === "1";
 
 export default defineNuxtConfig({
-  compatibilityDate: "2025-07-15",
-  runtimeConfig: {
-    adminPassword: "",
-    githubToken: "",
-    githubRepo: "",
-    public: { siteUrl: "https://sweet-elahe.ir", apiBase: "" },
-  },
-  routeRules: { "/admin/**": { ssr: false } },
-  modules: ["nitro-cloudflare-dev", "nuxt-auth-utils"],
-  nitro: isStatic
-    ? {
-        preset: "static",
-        prerender: {
-          crawlLinks: true,
-          routes: ["/", "/products", "/about", "/faq", "/contact"],
-          autoSubfolderIndex: false,
-          failOnError: true,
-        },
-      }
-    : {
-        preset: "cloudflare_module",
-        cloudflare: { deployConfig: false, nodeCompat: true },
-      },
-  app: {
-    head: {
-      htmlAttrs: { lang: "fa", dir: "rtl" },
-      link: [
-        { rel: "icon", href: "/favicon.ico" },
-        {
-          rel: "preload",
-          href: "/fonts/vazirmatn.woff2",
-          as: "font",
-          type: "font/woff2",
-          crossorigin: "anonymous",
-        },
-      ],
-      meta: [{ name: "theme-color", content: "#963548" }],
+    compatibilityDate: "2025-07-15",
+    runtimeConfig: {
+        adminPassword: "",
+        githubToken: "",
+        githubRepo: "",
+        public: {siteUrl: "https://sweet-elahe.ir", apiBase: ""},
     },
-  },
+    routeRules: {"/admin/**": {ssr: false}},
+    modules: isStatic ? [] : ["nitro-cloudflare-dev", "nuxt-auth-utils"],
+    ignore: isStatic
+        ? [
+            "**/pages/admin/**",
+            "**/layouts/admin.vue",
+            "**/components/admin/**",
+            "**/middleware/admin.ts",
+        ]
+        : [],
+    nitro: isStatic
+        ? {
+            preset: "static",
+            prerender: {
+                crawlLinks: true,
+                routes: ["/", "/products", "/about", "/faq", "/contact"],
+                autoSubfolderIndex: false,
+                failOnError: true,
+            },
+        }
+        : {
+            preset: "cloudflare_module",
+            cloudflare: {deployConfig: false, nodeCompat: true},
+        },
+    app: {
+        head: {
+            htmlAttrs: {lang: "fa", dir: "rtl"},
+            link: [
+                {rel: "icon", href: "/favicon.ico"},
+                {
+                    rel: "preload",
+                    href: "/fonts/vazirmatn.woff2",
+                    as: "font",
+                    type: "font/woff2",
+                    crossorigin: "anonymous",
+                },
+                {
+                    rel: "preload",
+                    href: "/fonts/lalezar.woff2",
+                    as: "font",
+                    type: "font/woff2",
+                    crossorigin: "anonymous",
+                },
+            ],
+            meta: [{name: "theme-color", content: "#963548"}],
+        },
+    },
 });
