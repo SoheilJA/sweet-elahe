@@ -3,6 +3,7 @@ const isStatic = process.env.STATIC_BUILD === "1";
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-07-15",
+    css: ["~/assets/css/preloader.css"],
     runtimeConfig: {
         adminPassword: "",
         githubToken: "",
@@ -54,6 +55,13 @@ export default defineNuxtConfig({
                 },
             ],
             meta: [{name: "theme-color", content: "#963548"}],
+            script: [
+                {
+                    innerHTML:
+                        "(function(){try{if(location.pathname.indexOf('/admin')!==0&&!sessionStorage.getItem('pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('pl-on');setTimeout(function(){h.classList.remove('pl-on')},7000)}}catch(e){}})()",
+                    tagPosition: "head",
+                },
+            ],
         },
     },
 });

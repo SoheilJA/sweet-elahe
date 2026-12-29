@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '~/assets/css/base.css'
+import '~/assets/css/chrome.css'
 </script>
 
 <template>

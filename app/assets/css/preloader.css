@@ -1,0 +1,283 @@
+/* ---------- پریلودر ورود اول ---------- */
+.pl {
+    display: none;
+}
+html.pl-on {
+    overflow: hidden;
+}
+html.pl-on .pl {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: hidden;
+    color: #f5d3b6;
+}
+html.pl-done .pl {
+    pointer-events: none;
+}
+.pl-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    background: radial-gradient(60% 70% at 50% 42%, #8a2d41, #3d1f1a 88%);
+    background-size: 200% 100%;
+    transition: transform 0.9s cubic-bezier(0.8, 0, 0.2, 1) 0.3s;
+}
+.pl-half--a {
+    left: 0;
+    background-position: left top;
+}
+.pl-half--b {
+    right: 0;
+    background-position: right top;
+}
+html.pl-done .pl-half--a {
+    transform: translateX(-101%);
+}
+html.pl-done .pl-half--b {
+    transform: translateX(101%);
+}
+
+.pl-core {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    transition: opacity 0.45s, transform 0.6s;
+}
+html.pl-done .pl-core {
+    opacity: 0;
+    transform: scale(1.12);
+}
+.pl-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 150px;
+}
+.pl-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px dashed var(--gold);
+    border-radius: 50%;
+    opacity: 0.85;
+    animation: pl-spin 12s linear infinite;
+}
+.pl-ring::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: radial-gradient(#ffffff1a, transparent 70%);
+    animation: pl-pulse 1.6s ease-in-out infinite;
+}
+.pl-logo {
+    position: relative;
+    z-index: 1;
+    width: 92px;
+    height: 92px;
+    color: #f5d3b6;
+}
+.pl-logo > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pl-draw 1.5s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.pl-logo > :nth-child(2) {
+    animation-delay: 0.25s;
+}
+.pl-logo > :nth-child(3) {
+    animation-delay: 0.4s;
+}
+.pl-logo > :nth-child(4) {
+    animation-delay: 0.6s;
+}
+.pl-name {
+    font-family: var(--head);
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.5;
+    color: #fff;
+    clip-path: inset(0 0 0 100%);
+    animation: pl-wipe 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.55s forwards;
+}
+.pl-bar {
+    width: min(240px, 60vw);
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #ffffff26;
+}
+.pl-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #f5d3b6);
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: pl-fill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.pl-sprinkle {
+    position: absolute;
+    z-index: 2;
+    top: -24px;
+    left: calc(var(--n) * 7%);
+    width: 6px;
+    height: 18px;
+    border-radius: 6px;
+    background: #f5d3b6;
+    rotate: calc(var(--n) * 41deg);
+    animation: pl-fall calc(2.2s + var(--n) * 0.07s) linear infinite;
+    animation-delay: calc(var(--n) * -0.37s);
+}
+.pl-sprinkle:nth-of-type(3n + 2) {
+    background: var(--gold);
+}
+.pl-sprinkle:nth-of-type(3n) {
+    background: #e8798f;
+}
+html.pl-done .pl-sprinkle {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+@keyframes pl-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes pl-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+@keyframes pl-pulse {
+    50% {
+        scale: 1.15;
+        opacity: 0.6;
+    }
+}
+@keyframes pl-wipe {
+    to {
+        clip-path: inset(0);
+    }
+}
+@keyframes pl-fill {
+    to {
+        transform: scaleX(1);
+    }
+}
+@keyframes pl-fall {
+    to {
+        translate: 0 110vh;
+        rotate: calc(var(--n) * 41deg + 540deg);
+    }
+}
+
+/* ---------- پریلودر انتقال بین صفحه ها ---------- */
+html.pt-on {
+    scroll-behavior: auto;
+}
+.pt {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    color: #f5d3b6;
+    background: linear-gradient(160deg, #8a2d41, #3d1f1a);
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+}
+html.pt-on .pt {
+    visibility: visible;
+    pointer-events: auto;
+}
+html.pt-cover .pt {
+    transform: none;
+    transition: transform 0.48s cubic-bezier(0.7, 0, 0.2, 1);
+}
+html.pt-reveal .pt {
+    transform: translateY(-100%);
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pt-wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 56px;
+    overflow: hidden;
+}
+.pt-wave--top {
+    bottom: 100%;
+}
+.pt-wave--bot {
+    top: 100%;
+    transform: scaleY(-1);
+}
+.pt-wave svg {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 200%;
+    height: 100%;
+    fill: #8a2d41;
+    animation: wave-drift 6s linear infinite;
+}
+.pt-wave--bot svg {
+    fill: #3d1f1a;
+}
+.pt-core {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+html.pt-cover .pt-core {
+    opacity: 1;
+    transition: opacity 0.35s 0.2s;
+}
+.pt-logo {
+    width: 84px;
+    height: 84px;
+    animation: pt-bob 0.8s ease-in-out infinite alternate;
+}
+.pt-dots {
+    display: flex;
+    gap: 8px;
+}
+.pt-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f5d3b6;
+    animation: pt-dot 1s ease-in-out infinite;
+}
+.pt-dots i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.pt-dots i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+@keyframes pt-bob {
+    to {
+        translate: 0 -10px;
+        rotate: -4deg;
+    }
+}
+@keyframes pt-dot {
+    0%,
+    100% {
+        opacity: 0.25;
+        scale: 0.7;
+    }
+    50% {
+        opacity: 1;
+        scale: 1;
+    }
+}
