@@ -3,7 +3,7 @@ const MAP: [string, string][] = [
     ['.section > h2', 'up'],
     ['.feat', 'up'],
     ['.cat', 'pop'],
-    ['.product-grid > *', 'tilt'],
+    ['.product-grid:not(.catalog-grid) > *', 'tilt'],
     ['.step', 'up'],
     ['.story-grid > :first-child', 'wipe'],
     ['.story-grid > :last-child', 'left'],

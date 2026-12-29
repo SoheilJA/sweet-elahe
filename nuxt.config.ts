@@ -38,7 +38,8 @@ export default defineNuxtConfig({
         head: {
             htmlAttrs: {lang: "fa", dir: "rtl"},
             link: [
-                {rel: "icon", href: "/favicon.ico"},
+                {rel: "icon", type: "image/x-icon", sizes: "16x16 32x32 48x48", href: "/favicon.ico?v=2"},
+                {rel: "icon", type: "image/svg+xml", sizes: "any", href: "/favicon.svg?v=2"},
                 {
                     rel: "preload",
                     href: "/fonts/vazirmatn.woff2",

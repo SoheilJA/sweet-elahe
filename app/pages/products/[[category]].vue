@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import "~/assets/css/catalog.css";
 
+definePageMeta({ key: "catalog" });
+
 const route = useRoute();
 const site = useSite();
 const {
@@ -8,7 +10,7 @@ const {
 } = useRuntimeConfig();
 const slug = computed(() => (route.params.category as string) || "");
 
-const { data, error } = await useFetch("/api/catalog", {
+const { data, error, status } = await useFetch("/api/catalog", {
   query: { category: slug },
   ...useApi(),
 });
@@ -20,6 +22,12 @@ if (error.value?.statusCode === 404) {
   });
 }
 if (import.meta.dev && error.value) throw error.value;
+
+watch(error, (value) => {
+  if (value?.statusCode === 404) {
+    showError({ statusCode: 404, message: "این دسته پیدا نشد" });
+  }
+});
 
 const cats = computed(() => data.value?.categories ?? []);
 const category = computed(() => data.value?.category ?? null);
@@ -105,21 +113,30 @@ onMounted(() => {
       </div>
     </header>
 
-    <section class="wrap catalog">
+    <section class="wrap catalog" :aria-busy="status === 'pending'">
       <h2 class="sr-only">فهرست محصولات</h2>
-      <div v-if="shown.length" class="product-grid">
-        <ProductCard v-for="p in shown" :key="p.slug" :product="p" />
-      </div>
-      <p v-else class="empty">
-        {{
-          q
-            ? "محصولی با این نام پیدا نشد."
-            : "هنوز محصولی در این بخش ثبت نشده است."
-        }}
-        <template v-if="site.phone">
-          برای سفارش خاص با {{ site.phoneDisplay }} تماس بگیرید.</template
-        >
-      </p>
+      <Transition name="catalog-swap" mode="out-in">
+        <div :key="category?.slug || 'all'">
+          <div v-if="shown.length" class="product-grid catalog-grid">
+            <ProductCard
+              v-for="(p, index) in shown"
+              :key="p.slug"
+              :product="p"
+              :style="{ '--card-delay': `${Math.min(index, 5) * 35}ms` }"
+            />
+          </div>
+          <p v-else class="empty">
+            {{
+              q
+                ? "محصولی با این نام پیدا نشد."
+                : "هنوز محصولی در این بخش ثبت نشده است."
+            }}
+            <template v-if="site.phone">
+              برای سفارش خاص با {{ site.phoneDisplay }} تماس بگیرید.
+            </template>
+          </p>
+        </div>
+      </Transition>
     </section>
   </div>
 </template>

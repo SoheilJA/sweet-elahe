@@ -25,12 +25,13 @@
 }
 
 .hero h1 em {
+    position: relative;
     display: block;
+    width: fit-content;
+    padding-bottom: .2em;
     color: var(--red);
     font-style: normal;
-    text-decoration: underline wavy #cd895d 2px;
-    text-underline-offset: .3em;
-    text-decoration-skip-ink: none
+    text-decoration: none
 }
 
 .hero-text {
@@ -311,6 +312,10 @@
 }
 
 @media (max-width: 700px) {
+    .hero h1 em {
+        margin-inline: auto
+    }
+
     .hero-copy {
         text-align: center
     }

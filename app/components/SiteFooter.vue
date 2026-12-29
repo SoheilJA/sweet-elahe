@@ -5,18 +5,16 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
 
 <template>
   <footer class="site-footer">
-    <div class="foot-wave" aria-hidden="true">
-      <svg class="w2" viewBox="0 0 2880 80" preserveAspectRatio="none">
-        <path d="M0 36Q180 76 360 36T720 36T1080 36T1440 36T1800 36T2160 36T2520 36T2880 36V80H0Z" />
-      </svg>
-      <svg class="w1" viewBox="0 0 2880 80" preserveAspectRatio="none">
-        <path d="M0 44Q180 4 360 44T720 44T1080 44T1440 44T1800 44T2160 44T2520 44T2880 44V80H0Z" />
-      </svg>
+    <div class="foot-marquee" aria-hidden="true">
+      <div class="foot-marquee-track">
+        <span v-for="n in 2" :key="n">کیک <i>✦</i> شیرینی <i>✦</i> دسر <i>✦</i> سفارش با یک تماس <i>✦</i></span>
+      </div>
     </div>
 
     <div class="wrap">
       <div class="foot-cta">
         <div>
+          <span class="foot-eyebrow">یک تماس تا لحظه ای شیرین</span>
           <h2>شیرینی دلخواهتان را پیدا کردید؟</h2>
           <p>برای هماهنگی سفارش و پرسش درباره هر محصول، با ما تماس بگیرید. خوشحال می شویم کنارتان باشیم.</p>
         </div>
@@ -28,7 +26,7 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
 
       <div class="foot-grid">
         <section class="foot-about">
-          <NuxtLink class="brand" to="/">
+          <NuxtLink class="brand" to="/" :aria-label="`${site.name}، صفحه اصلی`">
             <BrandLogo />
             <span>{{ site.name }}</span>
           </NuxtLink>
@@ -47,13 +45,19 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
         <section>
           <h3 class="foot-title">تماس با ما</h3>
           <ul class="foot-list">
-            <li><a :href="`tel:${site.phoneTel}`">{{ site.phoneDisplay }}</a></li>
+            <li><a class="foot-phone" :href="`tel:${site.phoneTel}`"><AppIcon name="phone" /><bdi>{{ site.phoneDisplay }}</bdi></a></li>
             <li v-if="site.hours">{{ site.hours }}</li>
             <li v-if="site.address">{{ site.address }}</li>
           </ul>
           <div v-if="site.whatsapp || site.instagram" class="foot-social">
-            <a v-if="site.whatsapp" :href="site.whatsapp" target="_blank" rel="noopener">واتساپ</a>
-            <a v-if="site.instagram" :href="site.instagram" target="_blank" rel="noopener">اینستاگرام</a>
+            <a v-if="site.whatsapp" :href="site.whatsapp" target="_blank" rel="noopener" aria-label="واتساپ شیرینی الهه (پنجره جدید)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.7-4.5A9 9 0 1 1 21 11.5Z" /><path d="M8 7c0 5 4 9 9 9l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-2Z" /></svg>
+              واتساپ
+            </a>
+            <a v-if="site.instagram" :href="site.instagram" target="_blank" rel="noopener" aria-label="اینستاگرام شیرینی الهه (پنجره جدید)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg>
+              اینستاگرام
+            </a>
           </div>
         </section>
       </div>
