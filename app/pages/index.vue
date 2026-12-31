@@ -14,10 +14,11 @@ if (import.meta.dev && error.value) {
 const cats = computed(() => data.value?.categories ?? []);
 const featured = computed(() => data.value?.featured ?? []);
 const faqs = computed(() => data.value?.faqs ?? []);
-const heroImage = computed(() => featured.value[0]?.imageId ?? null);
+const heroImage = computed(() => site.image('hero_image') ?? featured.value[0]?.imageId ?? null);
 const storyImage = computed(
-  () => featured.value[3]?.imageId ?? featured.value[1]?.imageId ?? null,
+  () => site.image('story_image') ?? featured.value[3]?.imageId ?? featured.value[1]?.imageId ?? null,
 );
+const shareImage = site.image('seo_image') ?? heroImage.value;
 const igHandle = site.instagram.split("/").filter(Boolean).pop() || "";
 
 const title = t("seo_home_title", "کیک، دسر و شیرینی خانگی | شیرینی الهه");
@@ -29,8 +30,8 @@ useSeoMeta({
   ogDescription: description,
   ogType: "website",
   ogLocale: "fa_IR",
-  ogImage: heroImage.value
-    ? `${siteUrl}/img/${heroImage.value}-850.webp`
+  ogImage: shareImage
+    ? `${siteUrl}/img/${shareImage}-850.webp`
     : undefined,
   twitterCard: "summary_large_image",
 });

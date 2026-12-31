@@ -30,8 +30,12 @@ async function* files(dir) {
 
 const ids = new Set()
 for await (const file of files(OUT)) {
-    if (!/\.(html|json)$/.test(file)) continue
+    if (!/\.(html|json|m?js|css)$/.test(file)) continue
     const text = await readFile(file, 'utf8')
+    if (/AdminVazir|\.admin-root|\/api\/admin\/|admin-theme|\/admin\/(?:login|products|settings|categories|faqs|images)|پنل مدیریت/.test(text)) {
+        throw new Error(`Admin assets found in public build: ${file}`)
+    }
+    if (!/\.(html|json)$/.test(file)) continue
     for (const match of text.matchAll(/\/img\/(\d+)-(?:440|850)\.webp/g)) ids.add(match[1])
 }
 

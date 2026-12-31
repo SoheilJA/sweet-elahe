@@ -17,6 +17,17 @@ export const SETTING_GROUPS = [
   { id: "other", title: "سایر", match: /./ },
 ];
 
+export const IMAGE_SETTINGS = {
+  hero_image: { type: 'image', label: 'تصویر بالای صفحه اول' },
+  story_image: { type: 'image', label: 'تصویر داستان برند' },
+  about_image: { type: 'image', label: 'تصویر درباره ما' },
+  seo_image: { type: 'image', label: 'تصویر اشتراک گذاری در شبکه های اجتماعی' },
+} as const
+
+export function isImageSetting(key: string): key is keyof typeof IMAGE_SETTINGS {
+  return Object.hasOwn(IMAGE_SETTINGS, key)
+}
+
 export const SETTING_LABELS: Record<string, string> = {
   site_name: "نام فروشگاه",
   phone: "شماره تماس",
@@ -49,11 +60,19 @@ export const SETTING_LABELS: Record<string, string> = {
   seo_contact_description: "توضیح صفحه ی تماس در گوگل",
 };
 
+export const SYSTEM_SETTING_KEYS = ["content_updated_at", "last_publish_at"] as const;
+export const PRODUCT_UPDATED_PREFIX = "product_updated_at:";
+
+export function isSystemSetting(key: string) {
+  return SYSTEM_SETTING_KEYS.some((item) => item === key) || key.startsWith(PRODUCT_UPDATED_PREFIX);
+}
+
 export function settingGroupId(key: string) {
   return SETTING_GROUPS.find((g) => g.match.test(key))!.id;
 }
 
 export function settingLabel(key: string) {
+  if (isImageSetting(key)) return IMAGE_SETTINGS[key].label
   return SETTING_LABELS[key] ?? key;
 }
 

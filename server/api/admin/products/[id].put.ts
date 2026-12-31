@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
         ? [db.insert(productImages).values(images.map((imageId, sort) => ({ productId: id, imageId, sort })))]
         : [])
     ]
-    await db.batch(queries as [(typeof queries)[number], ...(typeof queries)[number][]])
+    await db.batch([touchContent(db, id), ...queries])
     return { ok: true }
   } catch (e) {
     handleWriteError(e)

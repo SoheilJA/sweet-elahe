@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { useAdmin, useDraft } from '~/admin-ui'
+const { notify } = useAdmin()
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-useHead({ title: 'متنهای سایت' })
+useHead({ title: 'متنها و تصاویر سایت' })
 
 type Row = { key: string; value: string }
-const { data: rows, refresh } = await useFetch<Row[]>('/api/admin/settings')
+const { data: rows, refresh, error, status } = await useFetch<Row[]>('/api/admin/settings')
 
 const form = reactive<Record<string, string>>({})
 const saved = ref<Record<string, string>>({})
@@ -27,21 +29,25 @@ const changed = computed(() => Object.keys(form).filter((k) => form[k] !== saved
 const isLong = (key: string) => (saved.value[key] ?? '').length > 70 || (saved.value[key] ?? '').includes('\n')
 
 const busy = ref(false)
-const message = ref('')
-const failed = ref(false)
+const { dirty, markSaved } = useDraft(form, busy)
+const picker = ref<{ open: () => void }>()
+const imageKey = ref('')
+function choose(key: string) {
+  imageKey.value = key
+  picker.value?.open()
+}
 
 async function save() {
+  if (busy.value || error.value) return
   busy.value = true
-  message.value = ''
-  failed.value = false
   try {
     const values = Object.fromEntries(changed.value.map((k) => [k, form[k]]))
     await $fetch('/api/admin/settings', { method: 'PUT', body: { values } })
     await refresh()
-    message.value = 'تغییرها ذخیره شد'
+    markSaved()
+    notify('ذخیره شد')
   } catch (e: any) {
-    failed.value = true
-    message.value = e?.data?.message || 'ذخیره نشد، دوباره تلاش کنید'
+    notify(e?.data?.message || 'ذخیره نشد، دوباره تلاش کنید', true)
   } finally {
     busy.value = false
   }
@@ -50,38 +56,48 @@ async function save() {
 
 <template>
   <div>
-    <h1>متنهای سایت</h1>
+    <h1>متنها و تصاویر سایت</h1>
+    <p v-if="error" role="alert" class="err">دریافت اطلاعات انجام نشد. صفحه را دوباره بارگذاری کنید.</p>
+    <div v-else-if="status === 'pending'" class="skeleton" role="status">در حال دریافت...</div>
     <form @submit.prevent="save">
-      <section v-for="g in groups" :key="g.id" class="card group">
-        <h2>{{ g.title }}</h2>
-        <div v-for="key in g.keys" :key="key" class="field">
-          <label :for="`s-${key}`">{{ settingLabel(key) }}</label>
-          <textarea
-            v-if="isLong(key)"
-            :id="`s-${key}`"
-            v-model="form[key]"
-            class="input"
-            rows="4"
-            :dir="isLtrSetting(key) ? 'ltr' : undefined"
-          />
-          <input
-            v-else
-            :id="`s-${key}`"
-            v-model="form[key]"
-            class="input"
-            type="text"
-            :dir="isLtrSetting(key) ? 'ltr' : undefined"
-            :inputmode="key === 'phone' || key === 'whatsapp' ? 'tel' : undefined"
-          >
-        </div>
-      </section>
+      <fieldset :disabled="busy || !!error">
+        <section v-for="g in groups" :key="g.id" class="card group">
+          <h2>{{ g.title }}</h2>
+          <div v-for="key in g.keys" :key="key" class="field">
+            <label :for="`s-${key}`">{{ settingLabel(key) }}</label>
+            <div v-if="isImageSetting(key)" class="gallery">
+              <img v-if="form[key]" :src="`/img/${form[key]}-440.webp`" :alt="settingLabel(key)" width="96" height="96">
+              <button :id="`s-${key}`" type="button" class="abtn alt" @click="choose(key)">انتخاب تصویر</button>
+              <button v-if="form[key]" type="button" class="linkbtn" @click="form[key] = ''">برداشتن</button>
+            </div>
+            <textarea
+              v-else-if="isLong(key)"
+              :id="`s-${key}`"
+              v-model="form[key]"
+              class="input"
+              rows="4"
+              :dir="isLtrSetting(key) ? 'ltr' : undefined"
+            />
+            <input
+              v-else
+              :id="`s-${key}`"
+              v-model="form[key]"
+              class="input"
+              type="text"
+              :dir="isLtrSetting(key) ? 'ltr' : undefined"
+              :inputmode="key === 'phone' || key === 'whatsapp' ? 'tel' : undefined"
+            >
+          </div>
+        </section>
 
+      </fieldset>
       <div class="savebar">
-        <button class="abtn" type="submit" :disabled="busy || !changed.length">
+        <span v-if="dirty" class="badge">تغییرهای ذخیره نشده</span>
+        <button class="abtn" type="submit" :aria-busy="busy" :disabled="!!error || busy || !changed.length">
           {{ busy ? 'در حال ذخیره...' : 'ذخیره تغییرها' }}
         </button>
-        <span role="status" :class="failed ? 'err-text' : 'ok-text'">{{ message }}</span>
       </div>
     </form>
+    <AdminImagePicker ref="picker" @pick="id => form[imageKey] = String(id)" />
   </div>
 </template>

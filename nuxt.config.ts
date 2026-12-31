@@ -10,12 +10,14 @@ export default defineNuxtConfig({
         githubRepo: "",
         public: {siteUrl: "https://sweet-elahe.ir", apiBase: ""},
     },
-    routeRules: {"/admin/**": {ssr: false}},
+    routeRules: isStatic ? {} : {"/admin/**": {ssr: false}},
+    vite: { define: { 'import.meta.env.STATIC_BUILD': JSON.stringify(isStatic) } },
     modules: isStatic ? [] : ["nitro-cloudflare-dev", "nuxt-auth-utils"],
     ignore: isStatic
         ? [
             "**/pages/admin/**",
             "**/layouts/admin.vue",
+            "**/admin-ui.ts",
             "**/components/admin/**",
             "**/middleware/admin.ts",
         ]
@@ -59,7 +61,12 @@ export default defineNuxtConfig({
             script: [
                 {
                     innerHTML:
-                        "(function(){try{if(location.pathname.indexOf('/admin')!==0&&!sessionStorage.getItem('pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('pl-on');setTimeout(function(){h.classList.remove('pl-on')},7000)}}catch(e){}})()",
+                        `(function(){try{${isStatic ? '' : `if(location.pathname.startsWith('/admin')){
+                          var theme=localStorage.getItem('admin-theme');
+                          var meta=document.createElement('meta');meta.name='color-scheme';meta.id='admin-scheme';
+                          meta.content=theme==='dark'||theme==='light'?theme:'light dark';
+                          document.head.appendChild(meta);return;
+                        }`}if(!sessionStorage.getItem('pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('pl-on');setTimeout(function(){h.classList.remove('pl-on')},7000)}}catch(e){}})()`,
                     tagPosition: "head",
                 },
             ],

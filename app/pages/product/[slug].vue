@@ -45,7 +45,7 @@ useSeoMeta({
   ogDescription: description,
   ogType: "website",
   ogLocale: "fa_IR",
-  ogImage: imageUrls[0],
+  ...(imageUrls.length ? { ogImage: imageUrls[0] } : {}),
   twitterCard: "summary_large_image",
 });
 

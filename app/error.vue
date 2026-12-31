@@ -44,7 +44,6 @@ const goHome = () => clearError({redirect: '/'})
 
 .nf h1 {
   margin: 8px 0 12px;
-  font-size: clamp(32px, 5vw, 54px)
 }
 
 .nf p {

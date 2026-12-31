@@ -74,7 +74,6 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
           </span>
           <AppIcon name="arrow" />
         </a>
-        <a class="to-top" href="#top">بازگشت به بالا<AppIcon name="arrow" /></a>
       </div>
     </div>
   </footer>

@@ -11,9 +11,12 @@ export default defineEventHandler(async (event) => {
   }
   const alt = typeof body.alt === 'string' ? body.alt.trim().slice(0, 200) : ''
 
-  const [row] = await useDB(event)
-    .insert(schema.images)
-    .values({ alt, width: body.width, height: body.height, small: body.small, large: body.large })
-    .returning({ id: schema.images.id })
+  const db = useDB(event)
+  const [[row]] = await db.batch([
+    db.insert(schema.images)
+      .values({ alt, width: body.width, height: body.height, small: body.small, large: body.large })
+      .returning({ id: schema.images.id }),
+    touchContent(db)
+  ])
   return row
 })

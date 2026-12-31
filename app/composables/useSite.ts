@@ -18,6 +18,7 @@ export const useSite = () => {
         address: v.address || '',
         hours: v.hours || '',
         text: (key: string, fallback = '') => v[key] || fallback,
+        image: (key: keyof typeof IMAGE_SETTINGS) => /^[1-9]\d*$/.test(v[key] ?? '') ? Number(v[key]) : null,
         nav: [
             {to: '/', label: 'خانه'},
             {to: '/products', label: 'محصولات'},

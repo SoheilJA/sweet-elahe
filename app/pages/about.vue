@@ -34,6 +34,7 @@ useHead({ link: [{ rel: 'canonical', href: `${siteUrl}/about` }] })
     </header>
 
     <section class="wrap catalog">
+      <AppImg class="about-photo" :id="site.image('about_image')" :alt="heading" sizes="(max-width: 850px) 100vw, 850px" />
       <div v-if="body.length" class="prose">
         <p v-for="(text, i) in body" :key="i">{{ text }}</p>
       </div>
@@ -47,3 +48,7 @@ useHead({ link: [{ rel: 'canonical', href: `${siteUrl}/about` }] })
     </section>
   </div>
 </template>
+
+<style scoped>
+.about-photo { width: min(100%, 850px); aspect-ratio: 16 / 9; margin: 0 auto 28px; }
+</style>

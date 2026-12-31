@@ -15,7 +15,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (from.matched.length === 0) return
         if (to.path === from.path) return
         if (/^\/products(?:\/[^/]+)?\/?$/.test(to.path) && /^\/products(?:\/[^/]+)?\/?$/.test(from.path)) return
-        if (to.path.startsWith('/admin') || from.path.startsWith('/admin')) return
+        if (!import.meta.env.STATIC_BUILD && (to.path.startsWith('/admin') || from.path.startsWith('/admin'))) return
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
         html.classList.add('pt-on', 'pt-cover')

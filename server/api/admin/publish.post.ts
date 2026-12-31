@@ -5,6 +5,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, message: 'اتصال به GitHub تنظیم نشده است' })
   }
 
+  const db = useDB(event)
+  const value = String(Date.now())
   const res = await fetch(`https://api.github.com/repos/${githubRepo}/dispatches`, {
     method: 'POST',
     headers: {
@@ -17,5 +19,7 @@ export default defineEventHandler(async (event) => {
   })
   if (!res.ok) throw createError({ statusCode: 502, message: `ارسال درخواست به GitHub ناموفق بود (${res.status})` })
 
+  await db.insert(schema.settings).values({ key: 'last_publish_at', value })
+    .onConflictDoUpdate({ target: schema.settings.key, set: { value } })
   return { ok: true }
 })

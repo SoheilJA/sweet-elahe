@@ -7,9 +7,10 @@ export default defineEventHandler(async (event) => {
   if (!Number.isInteger(id) || typeof body?.alt !== 'string') {
     throw createError({ statusCode: 400, message: 'درخواست نامعتبر است' })
   }
-  await useDB(event)
-    .update(schema.images)
-    .set({ alt: body.alt.trim().slice(0, 200) })
-    .where(eq(schema.images.id, id))
+  const db = useDB(event)
+  await db.batch([
+    db.update(schema.images).set({ alt: body.alt.trim().slice(0, 200) }).where(eq(schema.images.id, id)),
+    touchContent(db)
+  ])
   return { ok: true }
 })

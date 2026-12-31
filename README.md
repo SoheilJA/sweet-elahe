@@ -2,6 +2,8 @@
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
+The public layout uses Lenis for wheel scrolling and the back-to-top button. Touch scrolling remains native. Reduced motion disables Lenis and FAQ animations.
+
 ## Setup
 
 Make sure to install dependencies:
@@ -37,6 +39,12 @@ yarn dev
 # bun
 bun run dev
 ```
+
+## Admin image settings
+
+After the existing D1 schema and content seeds, run `npm run db:images:local` for development. For production, run `npm run db:images:remote` once before using the new controls. Both execute [seed-images.sql](./server/db/seed-images.sql) without replacing existing values. No schema migration is required.
+
+Select the hero, story, about and social images under **متنها و تصاویر سایت**. Save, then publish. The dashboard records a successful publish request, not the completion of the Pages deployment (usually 2–3 minutes). `npm run build:static` generates the public site and downloads both WebP sizes for every referenced image.
 
 ## Production
 

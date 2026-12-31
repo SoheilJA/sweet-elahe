@@ -21,7 +21,7 @@ const site = useSite()
 
 <style>
 .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(36px,5vw,60px);padding:clamp(22px,3vw,36px);border-radius:var(--radius);background:#f4e5d7}
-.cta-box h2{margin:0;font-family:var(--head);font-size:clamp(22px,2.6vw,30px)}
+.cta-box h2{font-size:var(--fs-xl)}
 .cta-box p{margin:4px 0 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 </style>

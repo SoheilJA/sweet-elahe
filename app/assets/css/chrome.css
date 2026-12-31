@@ -43,7 +43,7 @@ html.menu-open {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 28px;
+    font-size: var(--fs-xl);
     font-weight: 400;
     color: var(--red);
     white-space: nowrap;
@@ -70,7 +70,7 @@ html.menu-open {
     isolation: isolate;
     padding: 8px 16px;
     border-radius: 40px;
-    font-size: 15px;
+    font-size: var(--fs-base);
     font-weight: 500;
     white-space: nowrap;
     transition: color 0.3s;
@@ -130,7 +130,7 @@ html.menu-open {
     border-radius: 60px;
     background: var(--red);
     color: #fff;
-    font-size: 15px;
+    font-size: var(--fs-base);
     font-weight: 600;
     transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
 }
@@ -290,10 +290,6 @@ html.menu-open {
         gap: 4px;
     }
 
-    .brand {
-        font-size: 25px;
-    }
-
     .brand-logo {
         width: 40px;
         height: 40px;
@@ -345,7 +341,8 @@ html.menu-open {
         gap: 14px;
         padding: 4px 0;
         font-family: var(--head);
-        font-size: clamp(30px, 9vw, 44px);
+        font-weight: 400;
+        font-size: var(--fs-2xl);
         line-height: 1.6;
         color: var(--cream);
         opacity: 0;
@@ -355,7 +352,7 @@ html.menu-open {
 
     .drawer-nav a small {
         font-family: Vazir, Tahoma, sans-serif;
-        font-size: 14px;
+        font-size: var(--fs-sm);
         color: var(--gold);
     }
 
@@ -408,7 +405,7 @@ html.menu-open {
         border: 1px solid #ffffff40;
         border-radius: 40px;
         color: #f5d3b6;
-        font-size: 14px;
+        font-size: var(--fs-sm);
     }
 
     .drawer-social a:hover,
@@ -506,7 +503,8 @@ html.menu-open {
     min-width: max(100vw, 800px);
     padding-inline: clamp(12px, 2vw, 32px);
     font-family: var(--head);
-    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 400;
+    font-size: var(--fs-xl);
     direction: rtl;
     white-space: nowrap;
 }
@@ -559,13 +557,13 @@ html.menu-open {
 .foot-eyebrow {
     display: block;
     margin-bottom: 8px;
-    font-size: 13px;
+    font-size: var(--fs-xs);
     color: #f5d3b6;
 }
 
 .foot-cta h2 {
     font-weight: 400;
-    font-size: clamp(27px, 3vw, 40px);
+    font-size: var(--fs-2xl);
 }
 
 .foot-cta p {
@@ -596,7 +594,7 @@ html.menu-open {
 
 .foot-about .brand {
     color: #f5d3b6;
-    font-size: 30px;
+    font-size: var(--fs-xl);
 }
 
 .site-footer a:hover,
@@ -617,7 +615,7 @@ html.menu-open {
 .foot-title {
     margin-bottom: 12px;
     font-family: var(--head);
-    font-size: 22px;
+    font-size: var(--fs-lg);
     font-weight: 400;
     color: #fff;
 }
@@ -638,7 +636,7 @@ html.menu-open {
 
 .foot-list li {
     color: #f5d3b6;
-    font-size: 15px;
+    font-size: var(--fs-base);
     line-height: 1.9;
 }
 
@@ -649,7 +647,7 @@ html.menu-open {
     gap: 10px;
     min-height: 38px;
     color: #f5d3b6;
-    font-size: 15px;
+    font-size: var(--fs-base);
     transition: transform 0.3s, color 0.3s;
 }
 
@@ -691,7 +689,7 @@ html.menu-open {
     border: 1px solid #ffffff40;
     border-radius: 40px;
     color: #f5d3b6;
-    font-size: 14px;
+    font-size: var(--fs-sm);
     transition: background 0.3s, color 0.3s, transform 0.3s;
 }
 
@@ -730,13 +728,14 @@ html.menu-open {
     justify-content: space-between;
     gap: 16px 28px;
     padding-top: 24px;
+    padding-inline-end: calc(56px + env(safe-area-inset-left, 0px));
     border-top: 1px solid #ffffff26;
 }
 
 .copy-line {
     margin: 0;
     color: #e0bbab;
-    font-size: 13.5px;
+    font-size: var(--fs-xs);
 }
 
 .credit {
@@ -773,45 +772,19 @@ html.menu-open {
 }
 
 .credit-text b {
-    font-size: 14px;
+    font-size: var(--fs-sm);
     font-weight: 600;
     color: #fff;
 }
 
 .credit-text em {
-    font-size: 12.5px;
+    font-size: var(--fs-xs);
     font-style: normal;
 }
 
 .credit .icon {
     width: 16px;
     height: 16px;
-}
-
-.to-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: #f5d3b6;
-    font-size: 14px;
-}
-
-.site-footer .to-top:hover,
-.site-footer .to-top:focus-visible {
-    color: #fff;
-}
-
-.to-top .icon {
-    width: 18px;
-    height: 18px;
-    rotate: 90deg;
-    transition: translate 0.3s;
-}
-
-.to-top:hover .icon,
-.to-top:focus-visible .icon {
-    translate: 0 -4px;
 }
 
 @keyframes spin-slow {
@@ -824,6 +797,7 @@ html.menu-open {
     .site-footer {
         margin-inline: 0;
         margin-bottom: 0;
+        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
         border-radius: 24px 24px 0 0;
     }
 
@@ -844,6 +818,7 @@ html.menu-open {
     .foot-bottom {
         flex-direction: column;
         align-items: flex-start;
+        padding-inline-end: 0;
     }
 }
 
@@ -865,9 +840,5 @@ html.menu-open {
 
     .credit-text {
         flex: 1;
-    }
-
-    .credit-text em {
-        font-size: 11px;
     }
 }
