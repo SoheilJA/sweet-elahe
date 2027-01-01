@@ -275,6 +275,35 @@
     font-weight: 600
 }
 
+.dynamic-section {
+    padding-block: clamp(30px, 5vw, 64px);
+    border-bottom: 1px solid var(--line)
+}
+
+.dynamic-section-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: clamp(22px, 4vw, 48px)
+}
+
+.dynamic-section-grid.has-image {
+    grid-template-columns: minmax(220px, .75fr) 1.25fr
+}
+
+.dynamic-section-grid > .frame {
+    width: 100%;
+    max-height: 420px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius)
+}
+
+.dynamic-copy {
+    max-width: 760px;
+    margin: 10px 0 18px;
+    line-height: 1.95
+}
+
 /* سؤالها */
 .faq-wrap {
     display: grid;
@@ -283,7 +312,7 @@
 }
 
 @media (max-width: 900px) {
-    .hero-grid, .story-grid, .contact-card, .faq-wrap {
+    .hero-grid, .story-grid, .contact-card, .faq-wrap, .dynamic-section-grid.has-image {
         grid-template-columns:1fr
     }
 

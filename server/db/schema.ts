@@ -46,8 +46,23 @@ export const faqs = sqliteTable('faqs', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   question: text('question').notNull(),
   answer: text('answer').notNull(),
+  active: integer('active', { mode: 'boolean' }).notNull().default(true),
   showOnHome: integer('show_on_home', { mode: 'boolean' }).notNull().default(false),
   sort: integer('sort').notNull().default(0)
+})
+
+export const homepageSections = sqliteTable('homepage_sections', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  key: text('key').notNull().unique(),
+  title: text('title').notNull(),
+  subtitle: text('subtitle').notNull().default(''),
+  content: text('content').notNull().default(''),
+  imageId: integer('image_id').references(() => images.id, { onDelete: 'set null' }),
+  imageAlt: text('image_alt').notNull().default(''),
+  buttonText: text('button_text').notNull().default(''),
+  buttonUrl: text('button_url').notNull().default(''),
+  sort: integer('sort').notNull().default(0),
+  active: integer('active', { mode: 'boolean' }).notNull().default(true)
 })
 
 // متن ها و تنظیمات سایت: شماره تماس، عنوان صفحه اول، درباره ما و غیره

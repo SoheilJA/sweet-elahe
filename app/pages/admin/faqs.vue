@@ -4,10 +4,10 @@ const { notify, ask } = useAdmin()
 definePageMeta({ layout: 'admin', middleware: 'admin' })
 useHead({ title: 'پرسشهای متداول' })
 
-type Faq = { id: number; question: string; answer: string; showOnHome: boolean; sort: number }
+type Faq = { id: number; question: string; answer: string; active: boolean; showOnHome: boolean; sort: number }
 const { data: faqs, refresh, error, status } = await useFetch<Faq[]>('/api/admin/faqs')
 
-const blank = () => ({ id: 0, question: '', answer: '', showOnHome: false, sort: 0 })
+const blank = () => ({ id: 0, question: '', answer: '', active: true, showOnHome: false, sort: 0 })
 const form = reactive(blank())
 const busy = ref(false)
 const { dirty, markSaved, discard } = useDraft(form, busy)
@@ -36,7 +36,7 @@ async function save() {
   failed.value = false
   message.value = ''
   try {
-    const body = { question: form.question, answer: form.answer, showOnHome: form.showOnHome, sort: form.sort }
+    const body = { question: form.question, answer: form.answer, active: form.active, showOnHome: form.showOnHome, sort: form.sort }
     if (form.id) await $fetch(`/api/admin/faqs/${form.id}`, { method: 'PUT', body })
     else await $fetch('/api/admin/faqs', { method: 'POST', body })
     await refresh()
@@ -90,8 +90,9 @@ async function remove(f: Faq) {
             <input id="f-sort" v-model.number="form.sort" class="input" type="number" min="0">
           </div>
           <div class="field">
+            <label class="check"><input v-model="form.active" type="checkbox" role="switch"> فعال بودن پرسش</label>
             <label class="check"><input v-model="form.showOnHome" type="checkbox" role="switch"> نمایش در صفحه اول</label>
-            <p class="hint">در صفحه اول فقط چهار پرسش اول (بر اساس ترتیب) دیده می شود.</p>
+            <p class="hint">در صفحه اول تا شش پرسش اول (بر اساس ترتیب) دیده می شود.</p>
           </div>
         </div>
       </fieldset>
@@ -105,11 +106,12 @@ async function remove(f: Faq) {
     <div v-if="faqs?.length" class="tbl-wrap section-gap">
       <table class="tbl">
         <thead>
-          <tr><th>پرسش</th><th>صفحه اول</th><th>ترتیب</th><th /></tr>
+          <tr><th>پرسش</th><th>فعال</th><th>صفحه اول</th><th>ترتیب</th><th /></tr>
         </thead>
         <tbody>
           <tr v-for="f in faqs" :key="f.id">
             <td>{{ f.question }}</td>
+            <td>{{ f.active ? 'بله' : '-' }}</td>
             <td>{{ f.showOnHome ? 'بله' : '-' }}</td>
             <td>{{ f.sort }}</td>
             <td class="row-actions">

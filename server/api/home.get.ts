@@ -2,9 +2,9 @@ import { and, asc, desc, eq, sql } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const db = useDB(event)
-  const { categories, products, faqs } = schema
+  const { categories, products, faqs, homepageSections } = schema
 
-  const [cats, featured, homeFaqs] = await Promise.all([
+  const [cats, featured, homeFaqs, sections] = await Promise.all([
     db.select({
       slug: categories.slug,
       name: categories.name,
@@ -32,10 +32,23 @@ export default defineEventHandler(async (event) => {
 
     db.select({ question: faqs.question, answer: faqs.answer })
       .from(faqs)
-      .where(eq(faqs.showOnHome, true))
+      .where(and(eq(faqs.active, true), eq(faqs.showOnHome, true)))
       .orderBy(asc(faqs.sort), asc(faqs.id))
-      .limit(4)
+      .limit(6),
+
+    db.select({
+      key: homepageSections.key,
+      title: homepageSections.title,
+      subtitle: homepageSections.subtitle,
+      content: homepageSections.content,
+      imageId: homepageSections.imageId,
+      imageAlt: homepageSections.imageAlt,
+      buttonText: homepageSections.buttonText,
+      buttonUrl: homepageSections.buttonUrl
+    }).from(homepageSections)
+      .where(eq(homepageSections.active, true))
+      .orderBy(asc(homepageSections.sort), asc(homepageSections.id))
   ])
 
-  return { categories: cats, featured, faqs: homeFaqs }
+  return { categories: cats, featured, faqs: homeFaqs, sections }
 })

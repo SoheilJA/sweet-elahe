@@ -10,7 +10,8 @@ const { clear } = useUserSession()
 const links = [
   ['home', 'داشبورد', '/admin'], ['products', 'محصولات', '/admin/products'],
   ['categories', 'دسته بندیها', '/admin/categories'], ['images', 'تصاویر', '/admin/images'],
-  ['faqs', 'پرسشهای متداول', '/admin/faqs'], ['settings', 'متنها و تصاویر سایت', '/admin/settings'],
+  ['faqs', 'پرسشهای متداول', '/admin/faqs'], ['sections', 'بخشهای صفحه اول', '/admin/homepage-sections'],
+  ['settings', 'متنها و تصاویر سایت', '/admin/settings'],
 ] as const
 function preference(key: string, values: string[]) {
   const value = ref(values[0]!)
@@ -91,7 +92,7 @@ provide(adminKey, { ask, notify, publish, publishing })
       <div class="toolbar"><strong>شیرینی الهه</strong><button ref="close" class="icon mobile" aria-label="بستن منو" @click="drawer = false"><AdminIcon name="close" /></button></div>
       <nav aria-label="منوی مدیریت">
         <template v-for="([key, title, url], i) in links" :key="key">
-          <small v-if="i === 0 || i === 1 || i === 5">{{ i === 0 ? 'نمای کلی' : i === 1 ? 'مدیریت محتوا' : 'تنظیمات' }}</small>
+          <small v-if="i === 0 || i === 1 || i === 6">{{ i === 0 ? 'نمای کلی' : i === 1 ? 'مدیریت محتوا' : 'تنظیمات' }}</small>
           <NuxtLink :to="url" :class="{ active: route.path === url || (i === 1 && route.path.startsWith(url + '/')) }" @click="drawer = false"><AdminIcon :name="key" />{{ title }}</NuxtLink>
         </template>
       </nav>

@@ -4,7 +4,7 @@ export const SETTING_GROUPS = [
   {
     id: "contact",
     title: "تماس و آدرس",
-    match: /^(phone|whatsapp|instagram|address|hours)$/,
+    match: /^(phone|whatsapp|instagram|city|province|address|maps_url|latitude|longitude|business_description|hours)$/,
   },
   { id: "hero", title: "بالای صفحه اول", match: /^hero_/ },
   { id: "feats", title: "ویژگیهای فروشگاه", match: /^feat/ },
@@ -33,7 +33,13 @@ export const SETTING_LABELS: Record<string, string> = {
   phone: "شماره تماس",
   whatsapp: "شماره واتساپ با کد کشور (مثلا 989151141845)",
   instagram: "آدرس صفحه اینستاگرام",
+  city: "شهر",
+  province: "استان",
   address: "آدرس",
+  maps_url: "آدرس گوگل مپس",
+  latitude: "عرض جغرافیایی",
+  longitude: "طول جغرافیایی",
+  business_description: "معرفی کوتاه کسب و کار",
   hours: "ساعت کاری",
   steps_title: "عنوان بخش مراحل سفارش",
   seo_home_title: "عنوان صفحه اول در گوگل",
@@ -78,5 +84,5 @@ export function settingLabel(key: string) {
 
 // این فیلدها انگلیسی و چپ به راست هستند
 export function isLtrSetting(key: string) {
-  return /^(phone|whatsapp|instagram)$/.test(key);
+  return /^(phone|whatsapp|instagram|maps_url|latitude|longitude)$/.test(key);
 }

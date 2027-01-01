@@ -69,7 +69,23 @@ export function parseFaq(body: any) {
   return {
     question: cleanText(body?.question, 200, 'پرسش', true),
     answer: cleanText(body?.answer, 2000, 'پاسخ', true),
+    active: body?.active !== false,
     showOnHome: !!body?.showOnHome,
     sort: cleanInt(body?.sort) ?? 0
+  }
+}
+
+export function parseHomepageSection(body: any) {
+  return {
+    key: cleanSlug(body?.key),
+    title: cleanText(body?.title, 200, 'عنوان بخش', true),
+    subtitle: cleanText(body?.subtitle, 300, 'زیرعنوان'),
+    content: cleanText(body?.content, 5000, 'متن اصلی'),
+    imageId: cleanInt(body?.imageId),
+    imageAlt: cleanText(body?.imageAlt, 300, 'متن جایگزین تصویر'),
+    buttonText: cleanText(body?.buttonText, 100, 'متن دکمه'),
+    buttonUrl: cleanText(body?.buttonUrl, 500, 'نشانی دکمه'),
+    sort: cleanInt(body?.sort) ?? 0,
+    active: body?.active !== false
   }
 }

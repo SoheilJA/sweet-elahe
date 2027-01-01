@@ -7,6 +7,7 @@ const paths: Record<string, string> = {
   categories: 'M3 5h7l2 3h9v12H3z', images: 'M3 3h18v18H3zM3 18l5-5 3 3 5-6 5 5M8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2',
   settings: 'M4 6h6m4 0h6M4 17h10m4 0h2M10 4h4v4h-4zM14 15h4v4h-4z',
   faqs: 'M3 4h18v14H9l-6 4zM10 9a2 2 0 1 1 3 2l-1 1M12 15h.1',
+  sections: 'M4 3h16v5H4zM4 10h16v5H4zM4 17h16v4H4z',
   publish: 'M12 16V3m-6 6 6-6 6 6M4 15v6h16v-6', site: 'M14 3h7v7M21 3 10 14M9 5H3v16h16v-6',
   exit: 'M10 4H3v16h7M8 12h13m-5-5 5 5-5 5', plus: 'M12 4v16M4 12h16',
   eye: 'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',

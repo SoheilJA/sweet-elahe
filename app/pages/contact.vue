@@ -22,8 +22,26 @@ useHead({
       ...(tel ? { telephone: tel } : {}),
       ...(site.instagram ? { sameAs: [site.instagram] } : {}),
       ...(site.address
-        ? { address: { '@type': 'PostalAddress', streetAddress: site.address, addressCountry: 'IR' } }
-        : {})
+        ? {
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: site.address,
+              addressLocality: site.city,
+              addressRegion: site.province,
+              addressCountry: 'IR'
+            }
+          }
+        : {}),
+      ...((site.latitude && site.longitude)
+        ? {
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: site.latitude,
+              longitude: site.longitude
+            }
+          }
+        : {}),
+      ...(site.mapsUrl ? { hasMap: site.mapsUrl } : {})
     })
   ]
 })
@@ -45,6 +63,7 @@ useHead({
     </header>
 
     <section class="wrap catalog">
+      <p v-if="site.businessDescription" class="contact-description">{{ site.businessDescription }}</p>
       <div class="contact-grid">
         <div class="contact-call">
           <a v-if="site.phone" class="btn" :href="`tel:${site.phone}`">
@@ -69,6 +88,10 @@ useHead({
           <div v-if="site.address">
             <dt>آدرس</dt>
             <dd>{{ site.address }}</dd>
+          </div>
+          <div v-if="site.mapsUrl">
+            <dt>مسیریابی</dt>
+            <dd><a :href="site.mapsUrl" target="_blank" rel="noopener">باز کردن در گوگل مپس</a></dd>
           </div>
           <div v-if="site.hours">
             <dt>ساعت کاری</dt>

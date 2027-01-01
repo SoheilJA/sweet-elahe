@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const site = useSite()
 const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date())
+const { data: catalog } = await useFetch('/api/catalog', { ...useApi() })
+const categories = computed(() => catalog.value?.categories ?? [])
 </script>
 
 <template>
@@ -30,7 +32,7 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
             <BrandLogo />
             <span>{{ site.name }}</span>
           </NuxtLink>
-          <p>کیک، دسر و شیرینی دست ساز، با دقت و عشق برای لحظه های شیرین شما.</p>
+          <p>{{ site.businessDescription || 'کیک، دسر و شیرینی دست ساز برای لحظه های شیرین شما در مشهد.' }}</p>
         </section>
 
         <nav aria-label="پیوندهای پایین صفحه">
@@ -42,12 +44,22 @@ const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Da
           </ul>
         </nav>
 
+        <nav aria-label="دسته بندی محصولات">
+          <h3 class="foot-title">دسته بندی محصولات</h3>
+          <ul class="foot-links">
+            <li v-for="category in categories" :key="category.slug">
+              <NuxtLink :to="`/products/${category.slug}`">{{ category.name }}</NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
         <section>
           <h3 class="foot-title">تماس با ما</h3>
           <ul class="foot-list">
             <li><a class="foot-phone" :href="`tel:${site.phoneTel}`"><AppIcon name="phone" /><bdi>{{ site.phoneDisplay }}</bdi></a></li>
             <li v-if="site.hours">{{ site.hours }}</li>
             <li v-if="site.address">{{ site.address }}</li>
+            <li v-if="site.mapsUrl"><a :href="site.mapsUrl" target="_blank" rel="noopener">مسیریابی در گوگل مپس</a></li>
           </ul>
           <div v-if="site.whatsapp || site.instagram" class="foot-social">
             <a v-if="site.whatsapp" :href="site.whatsapp" target="_blank" rel="noopener" aria-label="واتساپ شیرینی الهه (پنجره جدید)">

@@ -14,6 +14,7 @@ if (import.meta.dev && error.value) {
 const cats = computed(() => data.value?.categories ?? []);
 const featured = computed(() => data.value?.featured ?? []);
 const faqs = computed(() => data.value?.faqs ?? []);
+const sections = computed(() => data.value?.sections ?? []);
 const heroImage = computed(() => site.image('hero_image') ?? featured.value[0]?.imageId ?? null);
 const storyImage = computed(
   () => site.image('story_image') ?? featured.value[3]?.imageId ?? featured.value[1]?.imageId ?? null,
@@ -49,6 +50,22 @@ useHead({
         : {}),
       ...(site.phone ? { telephone: site.phone.replace(/^0/, "+98") } : {}),
       ...(site.instagram ? { sameAs: [site.instagram] } : {}),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressRegion: site.province,
+        streetAddress: site.address,
+        addressCountry: "IR",
+      },
+      ...(site.latitude && site.longitude
+        ? {
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: site.latitude,
+              longitude: site.longitude,
+            },
+          }
+        : {}),
     }),
     jsonLdScript({
       "@context": "https://schema.org",
@@ -150,6 +167,38 @@ useHead({
       </div>
       <div class="product-grid">
         <ProductCard v-for="p in featured" :key="p.slug" :product="p" />
+      </div>
+    </section>
+
+    <section v-for="section in sections" :key="section.key" class="wrap section dynamic-section">
+      <div class="dynamic-section-grid" :class="{ 'has-image': section.imageId }">
+        <AppImg
+          v-if="section.imageId"
+          :id="section.imageId"
+          :alt="section.imageAlt || section.title"
+          sizes="(max-width: 800px) 100vw, 440px"
+        />
+        <div>
+          <p v-if="section.subtitle" class="label">{{ section.subtitle }}</p>
+          <h2>{{ section.title }}</h2>
+          <p v-if="section.content" class="dynamic-copy">{{ section.content }}</p>
+          <NuxtLink
+            v-if="section.buttonText && section.buttonUrl && section.buttonUrl !== 'whatsapp'"
+            class="textlink"
+            :to="section.buttonUrl"
+          >
+            {{ section.buttonText }}<AppIcon name="arrow" />
+          </NuxtLink>
+          <a
+            v-else-if="section.buttonText && section.buttonUrl === 'whatsapp' && site.whatsapp"
+            class="textlink"
+            :href="site.whatsapp"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ section.buttonText }}<AppIcon name="arrow" />
+          </a>
+        </div>
       </div>
     </section>
 
