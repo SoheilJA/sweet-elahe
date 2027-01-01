@@ -170,7 +170,13 @@ useHead({
       </div>
     </section>
 
-    <section v-for="section in sections" :key="section.key" class="wrap section dynamic-section">
+    <section
+      v-for="(section, index) in sections"
+      :key="section.key"
+      class="wrap section dynamic-section"
+      :class="{ 'dynamic-section-alt': index % 2 === 1 }"
+      :style="{ '--section-index': index }"
+    >
       <div class="dynamic-section-grid" :class="{ 'has-image': section.imageId }">
         <AppImg
           v-if="section.imageId"
@@ -178,7 +184,8 @@ useHead({
           :alt="section.imageAlt || section.title"
           sizes="(max-width: 800px) 100vw, 440px"
         />
-        <div>
+        <div class="dynamic-section-copy">
+          <span class="dynamic-section-number" aria-hidden="true">{{ faNum(index + 1) }}</span>
           <p v-if="section.subtitle" class="label">{{ section.subtitle }}</p>
           <h2>{{ section.title }}</h2>
           <p v-if="section.content" class="dynamic-copy">{{ section.content }}</p>

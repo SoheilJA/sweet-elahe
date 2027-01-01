@@ -304,6 +304,65 @@
     line-height: 1.95
 }
 
+.dynamic-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.dynamic-section-grid {
+    position: relative;
+}
+
+.dynamic-section-grid::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    z-index: -1;
+    border-radius: 32px;
+    background: radial-gradient(circle at 10% 20%, #f1d9c8a8, transparent 42%);
+    opacity: 0;
+    transform: scale(.96);
+    transition: opacity .55s, transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.dynamic-section[data-in] .dynamic-section-grid::before,
+.dynamic-section:hover .dynamic-section-grid::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.dynamic-section-copy {
+    position: relative;
+    padding: clamp(20px, 3vw, 34px);
+}
+
+.dynamic-section-alt .dynamic-section-copy {
+    text-align: right;
+}
+
+.dynamic-section-number {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border: 1px solid #96354835;
+    border-radius: 50%;
+    color: var(--red);
+    font-family: var(--head);
+    font-size: var(--fs-md);
+    background: #fff8;
+}
+
+.dynamic-section-copy h2 {
+    max-width: 760px;
+    margin: 0;
+}
+
+.dynamic-section-copy .textlink {
+    margin-top: 2px;
+}
+
 /* سؤالها */
 .faq-wrap {
     display: grid;

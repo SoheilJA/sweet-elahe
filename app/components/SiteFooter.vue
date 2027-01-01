@@ -7,25 +7,7 @@ const categories = computed(() => catalog.value?.categories ?? [])
 
 <template>
   <footer class="site-footer">
-    <div class="foot-marquee" aria-hidden="true">
-      <div class="foot-marquee-track">
-        <span v-for="n in 2" :key="n">کیک <i>✦</i> شیرینی <i>✦</i> دسر <i>✦</i> سفارش با یک تماس <i>✦</i></span>
-      </div>
-    </div>
-
     <div class="wrap">
-      <div class="foot-cta">
-        <div>
-          <span class="foot-eyebrow">یک تماس تا لحظه ای شیرین</span>
-          <h2>شیرینی دلخواهتان را پیدا کردید؟</h2>
-          <p>برای هماهنگی سفارش و پرسش درباره هر محصول، با ما تماس بگیرید. خوشحال می شویم کنارتان باشیم.</p>
-        </div>
-        <a class="btn" :href="`tel:${site.phoneTel}`">
-          <AppIcon name="phone" />
-          {{ site.phoneDisplay }}
-        </a>
-      </div>
-
       <div class="foot-grid">
         <section class="foot-about">
           <NuxtLink class="brand" to="/" :aria-label="`${site.name}، صفحه اصلی`">

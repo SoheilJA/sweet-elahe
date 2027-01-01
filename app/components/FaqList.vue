@@ -12,36 +12,42 @@ function toggle(event: MouseEvent) {
 
   event.preventDefault()
   const running = animations.get(details)
-  const opening = !details.open || details.hasAttribute('data-closing')
+  const opening = !details.open
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     running?.cancel()
     animations.delete(details)
-    details.removeAttribute('data-closing')
     details.open = opening
     return
   }
 
-  details.toggleAttribute('data-closing', !opening)
   if (running) {
-    running.reverse()
-    return
+    running.cancel()
+    animations.delete(details)
   }
 
-  // Keep the native disclosure open until the answer has fully collapsed.
-  details.open = true
-  const height = answer.getBoundingClientRect().height
+  const height = opening
+    ? answer.scrollHeight
+    : answer.getBoundingClientRect().height
+  if (opening) details.open = true
   const animation = answer.animate([
-    { height: '0px', opacity: 0, transform: 'translateY(-8px)' },
-    { height: `${height}px`, opacity: 1, transform: 'translateY(0)' },
+    opening
+      ? { height: '0px', opacity: 0, transform: 'translateY(-6px)' }
+      : { height: `${height}px`, opacity: 1, transform: 'translateY(0)' },
+    opening
+      ? { height: `${height}px`, opacity: 1, transform: 'translateY(0)' }
+      : { height: '0px', opacity: 0, transform: 'translateY(-6px)' },
   ], {
-    duration: 460, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'both',
-    direction: opening ? 'normal' : 'reverse',
+    duration: 220,
+    easing: 'cubic-bezier(.45,0,.25,1)',
+    fill: 'both',
   })
   animations.set(details, animation)
   animation.onfinish = () => {
     if (animations.get(details) !== animation) return
-    details.open = !details.hasAttribute('data-closing')
-    details.removeAttribute('data-closing')
+    details.open = opening
+    answer.style.removeProperty('height')
+    answer.style.removeProperty('opacity')
+    answer.style.removeProperty('transform')
     animations.delete(details)
     animation.cancel()
   }

@@ -8,6 +8,8 @@ const MAP: [string, string][] = [
     ['.story-grid > :first-child', 'wipe'],
     ['.story-grid > :last-child', 'left'],
     ['.contact-card', 'zoom'],
+    ['.dynamic-section', 'up'],
+    ['.dynamic-section-alt', 'right'],
     ['.info > div', 'left'],
     ['.faq-wrap > :first-child', 'right'],
     ['.faq-list details', 'up'],

@@ -99,6 +99,23 @@ useHead({
           </div>
         </dl>
       </div>
+      <a
+        v-if="site.address"
+        class="contact-address"
+        :href="site.mapsUrl || undefined"
+        :target="site.mapsUrl ? '_blank' : undefined"
+        :rel="site.mapsUrl ? 'noopener' : undefined"
+        :aria-label="site.address"
+      >
+        <span class="contact-address-icon" aria-hidden="true">
+          <AppIcon name="location" />
+        </span>
+        <span>
+          <small>نشانی شیرینی الهه</small>
+          <strong>{{ site.address }}</strong>
+        </span>
+        <AppIcon v-if="site.mapsUrl" name="arrow" />
+      </a>
     </section>
   </div>
 </template>

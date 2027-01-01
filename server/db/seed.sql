@@ -35,6 +35,11 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
 ('story_text', 'برای ما شیرینی خانگی از یک پرسش شروع می شود: چه کسانی قرار است دور این میز جمع شوند؟ از همین جا رنگ، اندازه و تزیین را انتخاب می کنیم تا شیرینی فقط خوشمزه نباشد، به یاد ماندنی هم باشد.'),
 ('seo_home_title', 'کیک، دسر و شیرینی خانگی | شیرینی الهه'),
 ('seo_home_description', 'ویترین شیرینی الهه: کیک تولد، دسر و شیرینی خانگی دست ساز. محصولات را ببینید و با یک تماس سفارش بدهید.');
+INSERT OR IGNORE INTO settings (key, value) VALUES
+('hero_image', ''),
+('story_image', ''),
+('about_image', ''),
+('seo_image', '');
 UPDATE settings SET value='مشهد' WHERE key='city' AND trim(value)='';
 UPDATE settings SET value='خراسان رضوی' WHERE key='province' AND trim(value)='';
 UPDATE settings SET value='مشهد، خیابان فرامرز عباسی، کوچه ۲۹' WHERE key='address' AND trim(value)='';

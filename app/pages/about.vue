@@ -44,6 +44,24 @@ useHead({ link: [{ rel: 'canonical', href: `${siteUrl}/about` }] })
           <p>{{ v.text }}</p>
         </li>
       </ul>
+      <section v-if="site.address" class="about-address" aria-label="آدرس شیرینی الهه">
+        <div class="about-address-icon" aria-hidden="true">
+          <AppIcon name="location" />
+        </div>
+        <div>
+          <p>نشانی فروشگاه</p>
+          <h2>{{ site.address }}</h2>
+        </div>
+        <a
+          v-if="site.mapsUrl"
+          class="textlink"
+          :href="site.mapsUrl"
+          target="_blank"
+          rel="noopener"
+        >
+          مسیریابی در نقشه<AppIcon name="arrow" />
+        </a>
+      </section>
       <CallCta />
     </section>
   </div>
